@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Dark Source</title>
+<meta name="description" content="Dark Source: ingeniería inversa de software y análisis de las APIs de sitios web, con soporte técnico.">
+<meta name="theme-color" content="#070707">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'sha256-wvkpeaInoU/fD8VwC6Wc5Ey5SN/ZZdKZJDxhcj4HKf4='; script-src 'sha256-mKdSbdFd5Vj8WjUYBnL1NJpj93+B8uXK99MPAQyM9OM='; img-src 'self'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<style>
+:root{--bg:#070707;--panel:#0d0a0a;--line:#2a1414;--red:#e01b24;--red-dim:#8c1016;--text:#cfc6c6;--dim:#7d7070;--mono:ui-monospace,SFMono-Regular,Menlo,Consolas,"Liberation Mono",monospace}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%;text-size-adjust:100%}
+body{background:var(--bg);color:var(--text);font-family:var(--mono);font-size:clamp(14px,.45vw + 12.5px,20px);line-height:1.7;min-height:100vh;min-height:100dvh;overflow-x:hidden;padding-left:env(safe-area-inset-left);padding-right:env(safe-area-inset-right);background-image:linear-gradient(rgba(224,27,36,.035) 1px,transparent 1px);background-size:100% 3px;word-wrap:break-word;overflow-wrap:anywhere}
+::selection{background:var(--red);color:#000}
+a{color:var(--red);text-decoration:none}
+a:hover{text-decoration:underline}
+.wrap{width:100%;max-width:1280px;margin:0 auto;padding:0 clamp(16px,5vw,72px)}
+.top{border-bottom:1px solid var(--line);padding:14px 0;font-size:.85em;color:var(--dim)}
+.top .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.top b{color:var(--red);font-weight:600}
+.dot{display:inline-block;width:7px;height:7px;background:var(--red);border-radius:50%;margin-right:8px;animation:p 2s infinite}
+@keyframes p{50%{opacity:.25}}
+header{padding:clamp(40px,9vw,90px) 0 clamp(30px,6vw,56px)}
+.prompt{color:var(--dim);font-size:.85em;margin-bottom:18px}
+.prompt span{color:var(--red)}
+.logo{color:var(--red);font-weight:700;letter-spacing:.04em;line-height:1.05;font-size:clamp(2.2rem,10vw,5rem);text-shadow:0 0 18px rgba(224,27,36,.4)}
+.logo small{display:block;font-size:.28em;letter-spacing:.5em;color:var(--red-dim);font-weight:400;margin-top:8px}
+.tag{margin-top:26px;font-size:clamp(1rem,2.6vw,1.25rem);color:var(--text);max-width:36em}
+.tag em{font-style:normal;color:var(--red)}
+.cursor{display:inline-block;width:.55em;height:1.05em;background:var(--red);vertical-align:text-bottom;margin-left:3px;animation:b 1s steps(1) infinite}
+@keyframes b{50%{opacity:0}}
+section{padding:clamp(26px,5vw,42px) 0;border-top:1px solid var(--line)}
+h2{font-size:.85em;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--red);margin-bottom:18px}
+h2::before{content:"## ";color:var(--red-dim)}
+p+p{margin-top:12px}
+.list{list-style:none;display:grid;gap:16px}
+.list li{display:grid;grid-template-columns:minmax(44px,64px) 1fr;gap:14px}
+.list .k{color:var(--red-dim)}
+.list strong{color:#efe7e7;font-weight:600}
+.box{border:1px solid var(--line);background:var(--panel);padding:clamp(16px,3vw,26px);border-left:2px solid var(--red)}
+.box .big{font-size:clamp(1.6rem,6vw,2.4rem);color:var(--red);font-weight:700;line-height:1;margin-bottom:10px}
+.who{display:flex;gap:16px;align-items:center}
+.who .id{flex:none;width:54px;height:54px;border:1px solid var(--red);display:grid;place-items:center;color:var(--red);font-size:1.4rem;font-weight:700}
+.who small{color:var(--dim);display:block}
+.nm{color:#efe7e7}
+.kv{display:grid;grid-template-columns:minmax(80px,130px) 1fr;gap:6px 14px}
+.kv dt{color:var(--dim)}
+footer{border-top:1px solid var(--line);padding:26px 0 calc(40px + env(safe-area-inset-bottom));font-size:.8em;color:var(--dim)}
+footer .wrap{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
+@media(max-width:560px){.list li{grid-template-columns:1fr;gap:2px}.kv{grid-template-columns:1fr}.kv dd{margin-bottom:8px}.logo small{letter-spacing:.3em}}
+@media(min-width:900px){.list{grid-template-columns:repeat(3,1fr);gap:22px}.list li{grid-template-columns:1fr;gap:8px;border:1px solid var(--line);background:var(--panel);padding:24px;border-top:2px solid var(--red-dim)}.kv{grid-template-columns:180px 1fr}.tag{max-width:48em}.box{max-width:760px}}
+@media(min-width:1600px){.wrap{max-width:1560px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<div class="top"><div class="wrap"><span><span class="dot"></span><b>darksource</b>@reversing</span><span>est. 2026</span></div></div>
+
+<header><div class="wrap">
+<p class="prompt"><span>root@darksource</span>:~# cat about.txt</p>
+<div class="logo" role="img" aria-label="Dark Source">DARK_SOURCE<small>REVERSE ENGINEERING</small></div>
+<p class="tag">Hacemos <em>ingeniería inversa</em> de software y analizamos las <em>APIs</em> que usan las páginas web. Entendemos cómo funcionan, qué exponen y dónde fallan, y ayudamos a quien depende de ellas.<span class="cursor"></span></p>
+</div></header>
+
+<main class="wrap">
+<section>
+<h2>Qué hacemos</h2>
+<ul class="list">
+<li><span class="k">[01]</span><span><strong>Ingeniería inversa de software.</strong> Así entendemos el software: lo desarmamos para ver qué hace, qué datos maneja y de qué depende.</span></li>
+<li><span class="k">[02]</span><span><strong>Análisis de APIs.</strong> Estudiamos las APIs de páginas web y otros servicios: endpoints, autenticación, flujos de datos y comportamiento real frente a la documentación.</span></li>
+<li><span class="k">[03]</span><span><strong>Ayuda técnica.</strong> Integración, corrección de fallos y acompañamiento hasta que el sistema funciona.</span></li>
+</ul>
+</section>
+
+<section>
+<h2>Modelo de trabajo</h2>
+<div class="box">
+<div class="big">15% – 20%</div>
+<p>Dark Source trabaja a cambio de un porcentaje de lo que genere el software del cliente. El valor exacto, entre el 15 % y el 20 %, depende del proyecto.</p>
+</div>
+</section>
+
+<section>
+<h2>Dirección</h2>
+<div class="who">
+<div class="id">G</div>
+<div><strong class="nm">Ghidra</strong><small>CEO</small></div>
+</div>
+</section>
+
+<section>
+<h2>Información</h2>
+<dl class="kv">
+<dt>nombre</dt><dd>Dark Source</dd>
+<dt>sector</dt><dd>Ingeniería inversa y análisis de APIs</dd>
+<dt>ceo</dt><dd>Ghidra</dd>
+<dt>modelo</dt><dd>15–20 % de los ingresos generados</dd>
+</dl>
+</section>
+</main>
+
+<footer><div class="wrap"><span>© <span id="y">2026</span> Dark Source</span><span>solo informativo</span></div></footer>
+<script>document.getElementById('y').textContent=new Date().getFullYear()</script>
+</body>
+</html>
